@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tutor - Post Profile</title>
+<link rel="stylesheet" href="style.css" />
+<style>
+    body { background: #ddd6f5; }
+    #post-box {
+    width: 60%;
+    margin: 100px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    #post-box h2 { text-align: center; color: #1e293b; margin-bottom: 20px; }
+    input, select {
+    width: 95%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid gray;
+    font-size: 15px;
+    background: white;
+    }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    button {
+    width: 100%;
+    padding: 12px;
+    background: #165b3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    }
+    button:hover { background: #28845c; }
+    #msg { margin-top: 10px; text-align: center; font-weight: bold; }
+    #tutorPosts {
+    width: 60%;
+    margin: 30px auto;
+    }
+    .profile-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    }
+    .profile-card h3 {
+    color: #1e293b;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #6366f1;
+    padding-bottom: 10px;
+    }
+    .profile-card p {
+    margin: 8px 0;
+    color: #374151;
+    line-height: 1.6;
+    }
+    .profile-card strong {
+    color: #6366f1;
+    }
+    .profile-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    }
+    .profile-actions button {
+    width: auto;
+    padding: 8px 20px;
+    font-size: 14px;
+    }
+    .btn-edit {
+    background: #f59e0b;
+    }
+    .btn-edit:hover {
+    background: #d97706;
+    }
+    .btn-delete {
+    background: #ef4444;
+    }
+    .btn-delete:hover {
+    background: #dc2626;
+    }
+    #inbox {
+    width: 60%;
+    margin: 30px auto;
+    background: #f1f5f9;
+    padding: 20px;
+    border-radius: 10px;
+    }
+    #inbox h3 { margin-bottom: 15px; color: #1e293b; }
+    .chat-msg {
+    background: #fff;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid #6366f1;
+    }
+    .chat-msg .sender {
+    font-weight: bold;
+    color: #1e293b;
+    margin-bottom: 8px;
+    }
+    .chat-msg .message {
+    color: #374151;
+    margin-bottom: 8px;
+    }
+    .chat-msg .time {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 10px;
+    }
+    .reply-btn {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    }
+    .reply-btn:hover {
+    background: #4f46e5;
+    }
+    .no-messages {
+    text-align: center;
+    color: #6b7280;
+    font-style: italic;
+    padding: 20px;
+    }
+    .new-message {
+    animation: fadeIn 0.5s ease-in;
+    }
+    @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+    }
+    .message-count {
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 12px;
+    margin-left: 5px;
+    }
+    </style>
+    </head>
+    <body>
+    <header>
+        <h2 style="letter-spacing: 1.5px;">Smart Tuition Media</h2>
+        <nav class="navi">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="admins.html">Admins</a>
+        <a href="contact.html">Contact</a>
+        <a href="#" onclick="logout()">Log out</a>
+        </nav>
+    </header>
+    <div id="fake"></div>
+
+    <div id="post-box">
+        <h1 style="text-align:center;color:purple;">📝 Post Tutor Profile</h1>
+        <form id="tutorForm">
+        <input type="text" id="name" placeholder="Tutor Name" required />
+        <input type="text" id="varsity" placeholder="University Name" required />
+
+        <label for="subject">Select Subject:</label>
+        <select id="subject" required>
+            <option value="">-- Select Subject --</option>
+            <option>Physics, Math</option>
+            <option>Biology, Chemistry</option>
+            <option>Bangla, English, ICT</option>
+            <option>Physics, Math, ICT</option>
+            <option>Bangla</option>
+            <option>English</option>
+            <option>Math</option>
+            <option>Higher Math</option>
+            <option>Physics</option>
+            <option>Chemistry</option>
+            <option>Biology</option>
+            <option>Economics</option>
+            <option>Accounting</option>
+            <option>ICT</option>
+        </select>
+
+        <label for="location">Select Location:</label>
+        <select id="location" required>
+        <option value="">-- Select Location --</option>
+        <option>Surma</option>
+        <option>Akhalia</option>
+        <option>Amborkhana</option>
+        <option>Zindabazar</option>
+        <option>Madina Market</option>
+        <option>Shibganj</option>
+        <option>Tilagor</option>
+        <option>Kumarpara</option>
+        <option>Lama Bazar</option>
+        <option>Bondor</option>
+        <option>Shahjalal Upashahar</option>
+        <option>Subidbazar</option>
+        <option>Mirabazar</option>
+        <option>Pathantula</option>
+        <option>Uposhohor</option>
+        <option>Kazir Bazar</option>
+        <option>Dargah Gate</option>
+        <option>Chowhatta</option>
+        <option>Modina Tower</option>
+        <option>Shahporan</option>
+        <option>Housing Estate</option>
+        <option>Majortila</option>
+        <option>Shahi Eidgah</option>
+        <option>Noyasarak</option>
+        <option>South Surma</option>
+        <option>Shahjalal University Area</option>
+        </select>
+
+        <input type="number" id="salary" placeholder="Expected Salary" required />
+        <button type="submit">Post Profile</button>
+        </form>
+
+        <div id="msg"></div>
+    </div>
+
+    <!-- Show Tutor's Posted Profile -->
+    <div id="tutorPosts"></div>
+
+    <!-- 📥 Enhanced Inbox with proper SMS receiving functionality -->
+    <div id="inbox">
+        <h3>📩 Messages from Students <span id="messageCount" class="message-count" style="display:none;">0</span></h3>
+        <div id="chatList"></div>
+    </div>
+
+    <script>
+    let currentUser;
+    let messageCheckInterval;
+
+    window.onload = function () {
+        currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        if (!currentUser) {
+            alert("Please login as a tutor to access this page.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        // Pre-fill form if tutor already posted
+        prefillForm();
+        
+        // Show existing posts
+        showTutorPosts();
+        
+        // Load messages
+        loadMessages();
+
+        messageCheckInterval = setInterval(loadMessages, 2000);
+
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'messages') {
+                loadMessages();
+            }
+        });
+
+        window.addEventListener('beforeunload', function() {
+            markMessagesRead();
+            if (messageCheckInterval) clearInterval(messageCheckInterval);
+        });
+    };
+
+    // Pre-fill form with existing tutor data
+    function prefillForm() {
+        const tutors = JSON.parse(localStorage.getItem("tutors")) || [];
+        const myProfile = tutors.find(t => t.email === currentUser.email);
+        
+        if (myProfile) {
+            document.getElementById("name").value = myProfile.name || "";
+            document.getElementById("varsity").value = myProfile.varsity || "";
+            document.getElementById("subject").value = myProfile.subject || "";
+            document.getElementById("location").value = myProfile.location || "";
+            document.getElementById("salary").value = myProfile.salary || "";
+        }
+    }
+
+    // ✅ Handle form submission - Save tutor profile
+    document.getElementById("tutorForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById("name").value.trim();
+        const varsity = document.getElementById("varsity").value.trim();
+        const subject = document.getElementById("subject").value;
+        const location = document.getElementById("location").value;
+        const salary = document.getElementById("salary").value;
+
+        if (!name || !varsity || !subject || !location || !salary) {
+            document.getElementById("msg").innerHTML = '<span style="color:red;">❌ All fields are required!</span>';
+            return;
+        }
+
+        const tutors = JSON.parse(localStorage.getItem("tutors")) || [];
+        
+        // Check if tutor already exists
+        const existingIndex = tutors.findIndex(t => t.email === currentUser.email);
+        
+        const tutorData = {
+            name: name,
+            email: currentUser.email,
+            varsity: varsity,
+            subject: subject,
+            location: location,
+            salary: salary,
+            postedAt: new Date().toISOString()
+        };
+
+        if (existingIndex !== -1) {
+            // Update existing profile
+            tutors[existingIndex] = tutorData;
+            document.getElementById("msg").innerHTML = '<span style="color:green;">✅ Profile updated successfully!</span>';
+        } else {
+            // Add new profile
+            tutors.push(tutorData);
+            document.getElementById("msg").innerHTML = '<span style="color:green;">✅ Profile posted successfully!</span>';
+        }
+
+        // Save to localStorage
+        localStorage.setItem("tutors", JSON.stringify(tutors));
+        
+        setTimeout(() => {
+            document.getElementById("msg").innerHTML = '';
+            showTutorPosts();
+        }, 2000);
+    });
+
+    // ✅ Show tutor's own posted profile
+    function showTutorPosts() {
+        const tutors = JSON.parse(localStorage.getItem("tutors")) || [];
+        const myProfile = tutors.find(t => t.email === currentUser.email);
+        const postsDiv = document.getElementById("tutorPosts");
+
+        if (!myProfile) {
+            postsDiv.innerHTML = '<div style="text-align:center;color:#6b7280;padding:20px;">You haven\'t posted your profile yet. Fill the form above to create your profile.</div>';
+            return;
+        }
+
+        postsDiv.innerHTML = `
+            <div class="profile-card">
+                <h3>📋 Your Posted Profile</h3>
+                <p><strong>Name:</strong> ${myProfile.name}</p>
+                <p><strong>University:</strong> ${myProfile.varsity}</p>
+                <p><strong>Subject:</strong> ${myProfile.subject}</p>
+                <p><strong>Location:</strong> ${myProfile.location}</p>
+                <p><strong>Salary:</strong> ৳${myProfile.salary}/month</p>
+                <p style="font-size:12px;color:#6b7280;margin-top:10px;">Posted: ${new Date(myProfile.postedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                
+                <div class="profile-actions">
+                    <button class="btn-edit" onclick="editProfile()">✏️ Edit Profile</button>
+                    <button class="btn-delete" onclick="deleteProfile()">🗑️ Delete Profile</button>
+                </div>
+            </div>
+        `;
+    }
+
+    // Edit profile - scroll to form
+    function editProfile() {
+        document.getElementById("post-box").scrollIntoView({ behavior: 'smooth' });
+        document.getElementById("name").focus();
+    }
+
+    // Delete profile
+    function deleteProfile() {
+        if (!confirm("Are you sure you want to delete your profile?")) return;
+        
+        const tutors = JSON.parse(localStorage.getItem("tutors")) || [];
+        const filtered = tutors.filter(t => t.email !== currentUser.email);
+        localStorage.setItem("tutors", JSON.stringify(filtered));
+        
+        // Clear form
+        document.getElementById("tutorForm").reset();
+        
+        // Refresh display
+        showTutorPosts();
+        
+        alert("Profile deleted successfully!");
+    }
+
+    function loadMessages() {
+        if (!currentUser || !currentUser.email) return;
+
+        const messages = JSON.parse(localStorage.getItem("messages")) || [];
+        const readMessages = JSON.parse(localStorage.getItem(`readMessages_${currentUser.email}`)) || {};
+        const chatListDiv = document.getElementById("chatList");
+        const messageCountSpan = document.getElementById("messageCount");
+
+        const receivedMessages = messages.filter(m => m.to === currentUser.email);
+
+        if (receivedMessages.length === 0) {
+            chatListDiv.innerHTML = '<div class="no-messages">কোনো মেসেজ এখনও আসেনি। Students রা আপনার সাথে যোগাযোগ করলে এখানে দেখা যাবে।</div>';
+            messageCountSpan.style.display = 'none';
+            return;
+        }
+
+        const messagesBySender = {};
+        receivedMessages.forEach(msg => {
+            if (!messagesBySender[msg.from]) messagesBySender[msg.from] = [];
+            messagesBySender[msg.from].push(msg);
+        });
+
+        chatListDiv.innerHTML = '';
+        let totalUnread = 0;
+
+        Object.keys(messagesBySender).forEach(senderEmail => {
+            const senderMessages = messagesBySender[senderEmail].sort((a, b) => new Date(b.at) - new Date(a.at));
+            const latestMessage = senderMessages[0];
+
+            let unreadCount = senderMessages.filter(m => !(readMessages[m.id])).length;
+            totalUnread += unreadCount;
+
+            const users = JSON.parse(localStorage.getItem("users")) || [];
+            const senderUser = users.find(u => u.email === senderEmail);
+            const senderName = senderUser ? senderUser.name : senderEmail;
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-msg new-message';
+            messageDiv.innerHTML = `
+                <div class="sender">👨‍🎓 ${senderName} ${unreadCount > 0 ? `<span class="message-count">${unreadCount}</span>` : ''}</div>
+                <div class="message">"${latestMessage.text}"</div>
+                <div class="time">📅 ${new Date(latestMessage.at).toLocaleString('bn-BD')}</div>
+                <button class="reply-btn" onclick="replyToStudent('${encodeURIComponent(senderEmail)}', '${encodeURIComponent(senderName)}')">
+                    💬 Reply
+                </button>
+            `;
+            chatListDiv.appendChild(messageDiv);
+        });
+
+        if (totalUnread > 0) {
+            messageCountSpan.textContent = totalUnread;
+            messageCountSpan.style.display = 'inline-block';
+        } else {
+            messageCountSpan.style.display = 'none';
+        }
+    }
+
+    function markMessagesRead() {
+        if (!currentUser || !currentUser.email) return;
+        const messages = JSON.parse(localStorage.getItem("messages")) || [];
+        const readMessages = JSON.parse(localStorage.getItem(`readMessages_${currentUser.email}`)) || {};
+
+        messages.forEach(m => {
+            if (m.to === currentUser.email) {
+                readMessages[m.id] = true;
+            }
+        });
+
+        localStorage.setItem(`readMessages_${currentUser.email}`, JSON.stringify(readMessages));
+    }
+
+    function replyToStudent(studentEmailEncoded, studentNameEncoded) {
+        const studentEmail = decodeURIComponent(studentEmailEncoded);
+        const studentName = decodeURIComponent(studentNameEncoded);
+        markMessagesRead();
+        const chatUrl = `chat.html?toEmail=${encodeURIComponent(studentEmail)}&toName=${encodeURIComponent(studentName)}`;
+        window.location.href = chatUrl;
+    }
+
+    function logout() {
+        localStorage.removeItem("currentUser");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>
